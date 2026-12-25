@@ -1,13 +1,5 @@
 <div align="center">
-
-  <img src="./assets/header.svg" alt="Profile Header" width="100%" />
-
-  <br /><br />
-
-  <img src="./assets/stats.svg" alt="GitHub Stats Bento" width="100%" />
-
-  <br /><br />
-
-  <img src="./assets/commits.svg" alt="Contribution Graph" width="100%" />
-
+  <img src="./assets/header.svg" alt="Danang Wijayanto - Full-Stack Software Engineer" width="100%" />
+  <br />
+  <img src="./assets/dashboard.svg" alt="GitHub Stats & Contribution Graph" width="100%" />
 </div>

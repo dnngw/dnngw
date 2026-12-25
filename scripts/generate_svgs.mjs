@@ -3,7 +3,7 @@ import path from "node:path";
 
 const USERNAME = process.env.GH_USERNAME || "dnngw";
 const TOKEN = process.env.GH_TOKEN || process.env.GITHUB_TOKEN;
-const FULL_NAME = "Danang Wijayanto"; 
+const FULL_NAME = "Danang Wijayanto";
 const JOB_TITLE = "Software Engineer";
 
 if (!TOKEN) {
@@ -130,18 +130,111 @@ function calculateStats(user) {
 }
 
 function buildHeaderSvg() {
-  return `<svg width="820" height="120" viewBox="0 0 820 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="820" height="120" rx="20" fill="#0d0d0d"/>
-  <rect x="1.5" y="1.5" width="817" height="117" rx="18.5" stroke="#222" stroke-width="1"/>
-  <text x="36" y="56" fill="#ffffff" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="36" font-weight="800" letter-spacing="-0.5">${escapeXml(FULL_NAME)}</text>
-  <text x="36" y="88" fill="#a3a3a3" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="500">${escapeXml(JOB_TITLE)}</text>
+  return `<svg width="820" height="220" viewBox="0 0 820 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="heroClip">
+      <rect width="820" height="220" rx="22"/>
+    </clipPath>
+    <!-- Halftone / Dot Grid Pattern -->
+    <pattern id="dotGrid" x="0" y="0" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#2c2c2c"/>
+    </pattern>
+    <!-- Ambient Neon Glows -->
+    <radialGradient id="glowLime" cx="10%" cy="15%" r="55%">
+      <stop offset="0%" stop-color="#b8ff2c" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0d0d0d" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowPink" cx="92%" cy="12%" r="50%">
+      <stop offset="0%" stop-color="#ff4da6" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#0d0d0d" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowBlue" cx="72%" cy="95%" r="50%">
+      <stop offset="0%" stop-color="#2948ff" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#0d0d0d" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Left Gradient Fade agar teks super kontras -->
+    <linearGradient id="leftFade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0d0d0d" stop-opacity="0.96"/>
+      <stop offset="52%" stop-color="#0d0d0d" stop-opacity="0.80"/>
+      <stop offset="70%" stop-color="#0d0d0d" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#heroClip)">
+    <!-- Base Dark -->
+    <rect width="820" height="220" fill="#0d0d0d"/>
+
+    <!-- Ambient Glows -->
+    <rect width="820" height="220" fill="url(#glowLime)"/>
+    <rect width="820" height="220" fill="url(#glowPink)"/>
+    <rect width="820" height="220" fill="url(#glowBlue)"/>
+
+    <!-- Dot Grid Background -->
+    <rect width="820" height="220" fill="url(#dotGrid)" opacity="0.9"/>
+
+    <!-- Bento Geometric Art Cluster di Sisi Kanan (lebih penuh & dinamis) -->
+    <g transform="translate(528, -14) rotate(-6)">
+      <!-- Row 1 -->
+      <rect x="10" y="16" width="110" height="68" rx="16" fill="#b8ff2c"/>
+      <rect x="132" y="4" width="90" height="80" rx="16" fill="#ff4da6"/>
+      <rect x="234" y="20" width="92" height="64" rx="16" fill="#c9b3ff"/>
+
+      <!-- Row 2 -->
+      <rect x="34" y="96" width="132" height="68" rx="16" fill="#2948ff"/>
+      <rect x="178" y="96" width="118" height="68" rx="16" fill="#ff6b1a"/>
+
+      <!-- Row 3 -->
+      <rect x="0" y="176" width="94" height="62" rx="16" fill="#c9b3ff" opacity="0.9"/>
+      <rect x="106" y="176" width="112" height="62" rx="16" fill="#1f1f1f" stroke="#333" stroke-width="1.5"/>
+      <rect x="230" y="176" width="92" height="62" rx="16" fill="#b8ff2c" opacity="0.95"/>
+
+      <!-- Mini UI Detailing inside Bento Tiles -->
+      <circle cx="34" cy="40" r="5.5" fill="#0d0d0d"/>
+      <circle cx="52" cy="40" r="5.5" fill="#0d0d0d"/>
+      <rect x="34" y="56" width="52" height="9" rx="4.5" fill="#0d0d0d" opacity="0.85"/>
+
+      <rect x="150" y="26" width="46" height="9" rx="4.5" fill="#0d0d0d" opacity="0.85"/>
+      <rect x="150" y="42" width="28" height="9" rx="4.5" fill="#0d0d0d" opacity="0.85"/>
+      <circle cx="198" cy="64" r="6" fill="#0d0d0d"/>
+
+      <rect x="56" y="118" width="54" height="9" rx="4.5" fill="#ffffff" opacity="0.92"/>
+      <rect x="56" y="134" width="32" height="9" rx="4.5" fill="#ffffff" opacity="0.65"/>
+
+      <circle cx="204" cy="130" r="14" fill="#0d0d0d" opacity="0.85"/>
+      <circle cx="204" cy="130" r="5" fill="#ff6b1a"/>
+      <rect x="228" y="125" width="44" height="9" rx="4.5" fill="#0d0d0d" opacity="0.85"/>
+
+      <rect x="128" y="200" width="68" height="8" rx="4" fill="#b8ff2c"/>
+      <rect x="128" y="214" width="42" height="8" rx="4" fill="#444"/>
+    </g>
+
+    <!-- Gradient Fade Left -->
+    <rect width="820" height="220" fill="url(#leftFade)"/>
+
+    <!-- Accent Stripe -->
+    <rect x="32" y="52" width="7" height="116" rx="3.5" fill="#b8ff2c"/>
+
+    <!-- Top Micro Tag -->
+    <text x="56" y="68" fill="#b8ff2c" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" letter-spacing="1.5">@${escapeXml(USERNAME)}</text>
+
+    <!-- Nama Lengkap Display Bold -->
+    <text x="56" y="116" fill="#ffffff" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="46" font-weight="900" letter-spacing="-0.8">${escapeXml(FULL_NAME)}</text>
+
+    <!-- Job Title Pill Badge -->
+    <rect x="56" y="134" width="310" height="34" rx="17" fill="#161616" stroke="#333333" stroke-width="1.2"/>
+    <circle cx="75" cy="151" r="5" fill="#ff4da6"/>
+    <text x="90" y="156" fill="#f5f5f5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="600">${escapeXml(JOB_TITLE)}</text>
+  </g>
+
+  <!-- Outer Border -->
+  <rect x="1.5" y="1.5" width="817" height="217" rx="20.5" stroke="#2a2a2a" stroke-width="1"/>
 </svg>`;
 }
 
-function buildStatsSvg(stats) {
+function buildDashboardSvg(stats) {
   const palette = ["#b8ff2c", "#ff4da6", "#c9b3ff", "#ff6b1a", "#2948ff"];
-  let barX = 36;
-  const barWidth = 748;
+  let barX = 28;
+  const barWidth = 764;
   const bars = stats.languages.map((l, i) => {
     const w = Math.max(8, Math.round((l.pct / 100) * barWidth));
     const color = palette[i % palette.length];
@@ -153,57 +246,21 @@ function buildStatsSvg(stats) {
   const legend = stats.languages.map((l, i) => {
     const col = i % 3;
     const row = Math.floor(i / 3);
-    const x = 36 + col * 250;
-    const y = 394 + row * 28;
+    const x = 28 + col * 255;
+    const y = 392 + row * 26;
     const color = palette[i % palette.length];
     return `
       <rect x="${x}" y="${y - 11}" width="12" height="12" rx="3" fill="${color}"/>
-      <text x="${x + 20}" y="${y}" fill="#e5e5e5" font-family="ui-monospace, SFMono-Regular, monospace" font-size="14">${escapeXml(l.name)} <tspan fill="#a3a3a3">${l.pct}%</tspan></text>
+      <text x="${x + 20}" y="${y}" fill="#e5e5e5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">${escapeXml(l.name)} <tspan fill="#a3a3a3">${l.pct}%</tspan></text>
     `;
   }).join("");
 
   const topLang = stats.languages[0]?.name || "N/A";
 
-  return `<svg width="820" height="450" viewBox="0 0 820 450" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="820" height="450" rx="20" fill="#0d0d0d"/>
-  
-  <rect x="20" y="20" width="380" height="145" rx="20" fill="#b8ff2c"/>
-  <text x="42" y="54" fill="#111" font-family="ui-monospace, SFMono-Regular, monospace" font-size="15" font-weight="600">COMMITS</text>
-  <text x="42" y="128" fill="#111" font-family="ui-sans-serif, system-ui, sans-serif" font-size="68" font-weight="800">${stats.totalCommits}</text>
-
-  <rect x="420" y="20" width="380" height="145" rx="20" fill="#ff4da6"/>
-  <text x="442" y="54" fill="#111" font-family="ui-monospace, SFMono-Regular, monospace" font-size="15" font-weight="600">LONGEST STREAK</text>
-  <text x="442" y="128" fill="#111" font-family="ui-sans-serif, system-ui, sans-serif" font-size="68" font-weight="800">${stats.longestStreak}</text>
-  <text x="530" y="124" fill="#111" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="700">days in a row</text>
-
-  <rect x="20" y="185" width="246" height="120" rx="20" fill="#c9b3ff"/>
-  <text x="40" y="218" fill="#111" font-family="ui-monospace, SFMono-Regular, monospace" font-size="14" font-weight="600">BEST MONTH</text>
-  <text x="40" y="276" fill="#111" font-family="ui-sans-serif, system-ui, sans-serif" font-size="32" font-weight="800">${escapeXml(stats.bestMonth)}</text>
-
-  <rect x="287" y="185" width="246" height="120" rx="20" fill="#ff6b1a"/>
-  <text x="307" y="218" fill="#111" font-family="ui-monospace, SFMono-Regular, monospace" font-size="14" font-weight="600">BEST DAY</text>
-  <text x="307" y="276" fill="#111" font-family="ui-sans-serif, system-ui, sans-serif" font-size="40" font-weight="800">${escapeXml(stats.bestDay)}</text>
-
-  <rect x="554" y="185" width="246" height="120" rx="20" fill="#2948ff"/>
-  <text x="574" y="218" fill="#fff" font-family="ui-monospace, SFMono-Regular, monospace" font-size="14" font-weight="600">ACTIVE</text>
-  <text x="574" y="276" fill="#fff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="40" font-weight="800">${stats.activeDays} <tspan font-size="20" font-weight="600">days</tspan></text>
-
-  <text x="36" y="340" fill="#a3a3a3" font-family="ui-monospace, SFMono-Regular, monospace" font-size="14" font-weight="600">LANGUAGES</text>
-  <text x="784" y="340" text-anchor="end" fill="#fff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="800">${escapeXml(topLang)}</text>
-  <clipPath id="barClip"><rect x="36" y="352" width="748" height="16" rx="8"/></clipPath>
-  <g clip-path="url(#barClip)">
-    <rect x="36" y="352" width="748" height="16" fill="#222"/>
-    ${bars}
-  </g>
-  ${legend}
-</svg>`;
-}
-
-function buildCommitsSvg(stats) {
-  const cell = 11;
-  const gap = 3;
+  const cell = 11.4;
+  const gap = 3.2;
   const startX = 28;
-  const startY = 46;
+  const startY = 486;
   const levelColors = {
     0: "#1a1a1a",
     1: "#0e4429",
@@ -213,21 +270,63 @@ function buildCommitsSvg(stats) {
   };
 
   let squares = "";
-  stats.weeks.forEach((week, wi) => {
+  const weeks = stats.weeks.slice(-52);
+  weeks.forEach((week, wi) => {
     week.contributionDays.forEach((day, di) => {
       const c = day.contributionCount;
       const lvl = c === 0 ? 0 : c < 3 ? 1 : c < 6 ? 2 : c < 10 ? 3 : 4;
       const x = startX + wi * (cell + gap);
       const y = startY + di * (cell + gap);
-      squares += `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="2" fill="${levelColors[lvl]}"/>`;
+      squares += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${cell}" height="${cell}" rx="2.5" fill="${levelColors[lvl]}"/>`;
     });
   });
 
-  const width = Math.max(820, startX * 2 + stats.weeks.length * (cell + gap));
-  return `<svg width="${width}" height="170" viewBox="0 0 ${width} 170" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="${width}" height="170" rx="20" fill="#0d0d0d"/>
-  <text x="28" y="30" fill="#a3a3a3" font-family="ui-monospace, SFMono-Regular, monospace" font-size="13" font-weight="600">CONTRIBUTION GRAPH</text>
-  <text x="${width - 28}" y="30" text-anchor="end" fill="#fff" font-family="ui-monospace, SFMono-Regular, monospace" font-size="13" font-weight="700">${stats.totalCommits} contributions</text>
+  return `<svg width="820" height="615" viewBox="0 0 820 615" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="820" height="615" rx="22" fill="#0d0d0d"/>
+  <rect x="1.5" y="1.5" width="817" height="612" rx="20.5" stroke="#222" stroke-width="1"/>
+  
+  <!-- Commits Card -->
+  <rect x="20" y="20" width="382" height="145" rx="20" fill="#b8ff2c"/>
+  <text x="42" y="54" fill="#111" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="600">COMMITS</text>
+  <text x="42" y="128" fill="#111" font-family="ui-sans-serif, system-ui, sans-serif" font-size="68" font-weight="900">${stats.totalCommits}</text>
+
+  <!-- Streak Card -->
+  <rect x="418" y="20" width="382" height="145" rx="20" fill="#ff4da6"/>
+  <text x="440" y="54" fill="#111" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="600">LONGEST STREAK</text>
+  <text x="440" y="128" fill="#111" font-family="ui-sans-serif, system-ui, sans-serif" font-size="68" font-weight="900">${stats.longestStreak}</text>
+  <text x="530" y="124" fill="#111" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="700">days in a row</text>
+
+  <!-- Best Month -->
+  <rect x="20" y="182" width="248" height="120" rx="20" fill="#c9b3ff"/>
+  <text x="40" y="216" fill="#111" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="600">BEST MONTH</text>
+  <text x="40" y="274" fill="#111" font-family="ui-sans-serif, system-ui, sans-serif" font-size="32" font-weight="900">${escapeXml(stats.bestMonth)}</text>
+
+  <!-- Best Day -->
+  <rect x="286" y="182" width="248" height="120" rx="20" fill="#ff6b1a"/>
+  <text x="306" y="216" fill="#111" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="600">BEST DAY</text>
+  <text x="306" y="274" fill="#111" font-family="ui-sans-serif, system-ui, sans-serif" font-size="40" font-weight="900">${escapeXml(stats.bestDay)}</text>
+
+  <!-- Active Days -->
+  <rect x="552" y="182" width="248" height="120" rx="20" fill="#2948ff"/>
+  <text x="572" y="216" fill="#fff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="600">ACTIVE</text>
+  <text x="572" y="274" fill="#fff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="40" font-weight="900">${stats.activeDays} <tspan font-size="20" font-weight="600">days</tspan></text>
+
+  <!-- Languages Section -->
+  <text x="28" y="340" fill="#a3a3a3" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="600">LANGUAGES</text>
+  <text x="792" y="340" text-anchor="end" fill="#fff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="800">${escapeXml(topLang)}</text>
+  <clipPath id="barClip"><rect x="28" y="352" width="764" height="16" rx="8"/></clipPath>
+  <g clip-path="url(#barClip)">
+    <rect x="28" y="352" width="764" height="16" fill="#222"/>
+    ${bars}
+  </g>
+  ${legend}
+
+  <!-- Garis Pemisah Halus -->
+  <line x1="28" y1="444" x2="792" y2="444" stroke="#222" stroke-width="1"/>
+
+  <!-- Contribution Graph (menyatu di dalam card) -->
+  <text x="28" y="472" fill="#a3a3a3" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="600">CONTRIBUTION GRAPH</text>
+  <text x="792" y="472" text-anchor="end" fill="#fff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700">${stats.totalCommits} contributions</text>
   ${squares}
 </svg>`;
 }
@@ -237,8 +336,7 @@ async function main() {
   const stats = calculateStats(user);
   fs.mkdirSync(path.join(process.cwd(), "assets"), { recursive: true });
   fs.writeFileSync("assets/header.svg", buildHeaderSvg());
-  fs.writeFileSync("assets/stats.svg", buildStatsSvg(stats));
-  fs.writeFileSync("assets/commits.svg", buildCommitsSvg(stats));
+  fs.writeFileSync("assets/dashboard.svg", buildDashboardSvg(stats));
   console.log("Generated SVGs successfully!");
 }
 
