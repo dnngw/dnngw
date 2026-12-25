@@ -1,0 +1,48 @@
+<svg width="820" height="450" viewBox="0 0 820 450" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="820" height="450" rx="20" fill="#0d0d0d"/>
+  
+  <rect x="20" y="20" width="380" height="145" rx="20" fill="#b8ff2c"/>
+  <text x="42" y="54" fill="#111" font-family="ui-monospace, SFMono-Regular, monospace" font-size="15" font-weight="600">COMMITS</text>
+  <text x="42" y="128" fill="#111" font-family="ui-sans-serif, system-ui, sans-serif" font-size="68" font-weight="800">332</text>
+
+  <rect x="420" y="20" width="380" height="145" rx="20" fill="#ff4da6"/>
+  <text x="442" y="54" fill="#111" font-family="ui-monospace, SFMono-Regular, monospace" font-size="15" font-weight="600">LONGEST STREAK</text>
+  <text x="442" y="128" fill="#111" font-family="ui-sans-serif, system-ui, sans-serif" font-size="68" font-weight="800">6</text>
+  <text x="530" y="124" fill="#111" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="700">days in a row</text>
+
+  <rect x="20" y="185" width="246" height="120" rx="20" fill="#c9b3ff"/>
+  <text x="40" y="218" fill="#111" font-family="ui-monospace, SFMono-Regular, monospace" font-size="14" font-weight="600">BEST MONTH</text>
+  <text x="40" y="276" fill="#111" font-family="ui-sans-serif, system-ui, sans-serif" font-size="32" font-weight="800">November</text>
+
+  <rect x="287" y="185" width="246" height="120" rx="20" fill="#ff6b1a"/>
+  <text x="307" y="218" fill="#111" font-family="ui-monospace, SFMono-Regular, monospace" font-size="14" font-weight="600">BEST DAY</text>
+  <text x="307" y="276" fill="#111" font-family="ui-sans-serif, system-ui, sans-serif" font-size="40" font-weight="800">Thu</text>
+
+  <rect x="554" y="185" width="246" height="120" rx="20" fill="#2948ff"/>
+  <text x="574" y="218" fill="#fff" font-family="ui-monospace, SFMono-Regular, monospace" font-size="14" font-weight="600">ACTIVE</text>
+  <text x="574" y="276" fill="#fff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="40" font-weight="800">46 <tspan font-size="20" font-weight="600">days</tspan></text>
+
+  <text x="36" y="340" fill="#a3a3a3" font-family="ui-monospace, SFMono-Regular, monospace" font-size="14" font-weight="600">LANGUAGES</text>
+  <text x="784" y="340" text-anchor="end" fill="#fff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="800">Jupyter Notebook</text>
+  <clipPath id="barClip"><rect x="36" y="352" width="748" height="16" rx="8"/></clipPath>
+  <g clip-path="url(#barClip)">
+    <rect x="36" y="352" width="748" height="16" fill="#222"/>
+    <rect x="36" y="352" width="561" height="16" fill="#b8ff2c"/><rect x="597" y="352" width="90" height="16" fill="#ff4da6"/><rect x="687" y="352" width="75" height="16" fill="#c9b3ff"/><rect x="762" y="352" width="15" height="16" fill="#ff6b1a"/><rect x="777" y="352" width="8" height="16" fill="#2948ff"/>
+  </g>
+  
+      <rect x="36" y="383" width="12" height="12" rx="3" fill="#b8ff2c"/>
+      <text x="56" y="394" fill="#e5e5e5" font-family="ui-monospace, SFMono-Regular, monospace" font-size="14">Jupyter Notebook <tspan fill="#a3a3a3">75%</tspan></text>
+    
+      <rect x="286" y="383" width="12" height="12" rx="3" fill="#ff4da6"/>
+      <text x="306" y="394" fill="#e5e5e5" font-family="ui-monospace, SFMono-Regular, monospace" font-size="14">JavaScript <tspan fill="#a3a3a3">12%</tspan></text>
+    
+      <rect x="536" y="383" width="12" height="12" rx="3" fill="#c9b3ff"/>
+      <text x="556" y="394" fill="#e5e5e5" font-family="ui-monospace, SFMono-Regular, monospace" font-size="14">TypeScript <tspan fill="#a3a3a3">10%</tspan></text>
+    
+      <rect x="36" y="411" width="12" height="12" rx="3" fill="#ff6b1a"/>
+      <text x="56" y="422" fill="#e5e5e5" font-family="ui-monospace, SFMono-Regular, monospace" font-size="14">Java <tspan fill="#a3a3a3">2%</tspan></text>
+    
+      <rect x="286" y="411" width="12" height="12" rx="3" fill="#2948ff"/>
+      <text x="306" y="422" fill="#e5e5e5" font-family="ui-monospace, SFMono-Regular, monospace" font-size="14">CSS <tspan fill="#a3a3a3">1%</tspan></text>
+    
+</svg>
